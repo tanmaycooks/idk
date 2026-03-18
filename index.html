@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run Club — Start Running in 30 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --K:#070707;--L:#C6F135;--W:#F0F0EB;
+  --G:#111;--M:#202020;--D:#4a4a4a;
+  --fd:'Bebas Neue',sans-serif;--fb:'Outfit',sans-serif;
+}
+body{font-family:var(--fb);background:var(--K);color:var(--W);overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:8px;height:8px;background:var(--L);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+#ring{position:fixed;width:34px;height:34px;border:1px solid rgba(198,241,53,.25);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.02;pointer-events:none;z-index:3000}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:22px 52px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .3s}
+nav.solid{background:rgba(7,7,7,.95);backdrop-filter:blur(20px);padding:14px 52px;border-bottom:1px solid #1a1a1a}
+.nlogo{font-family:var(--fd);font-size:1.35rem;letter-spacing:.1em}
+.nlogo span{color:var(--L)}
+.nlinks{display:flex;gap:30px}
+.nlinks a{font-size:.68rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--D);text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--W)}
+.ncta{background:var(--L);color:var(--K);font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:none;padding:11px 24px;cursor:none;transition:background .2s,transform .15s}
+.ncta:hover{background:#d5ff3e;transform:scale(1.03)}
+
+/* ═══════════════════════
+   HERO — exactly 100vh
+═══════════════════════ */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#pc{position:absolute;inset:0;pointer-events:none;z-index:4}
+
+.hero-glow{
+  position:absolute;top:-5%;right:-5%;width:65vw;height:65vw;max-width:840px;max-height:840px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(198,241,53,.055) 0%,rgba(198,241,53,.018) 40%,transparent 70%);
+  pointer-events:none;z-index:2;animation:ghb 8s ease-in-out infinite;
+}
+@keyframes ghb{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+.rings{position:absolute;top:50%;right:22%;transform:translate(50%,-50%);pointer-events:none;z-index:2}
+.rc{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid rgba(198,241,53,.07)}
+.rc1{width:660px;height:660px}
+.rc2{width:455px;height:455px;border-color:rgba(198,241,53,.11)}
+.rc3{width:255px;height:255px;border-color:rgba(198,241,53,.17);animation:rp 3.5s ease-in-out infinite}
+@keyframes rp{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.3;transform:translate(-50%,-50%) scale(1.07)}}
+
+.slash{position:absolute;top:-20%;left:65%;height:140%;width:2px;background:var(--L);box-shadow:0 0 15px var(--L),0 0 30px var(--L);transform:rotate(18deg);pointer-events:none;z-index:7}
+
+/* RUNNER */
+.runner-wrap{position:absolute;right:0;bottom:0;width:70%;height:100%;z-index:5;pointer-events:none;display:flex;align-items:flex-end;justify-content:flex-end}
+.runner-wrap img{width:100%;height:100%;object-fit:cover;object-position:center right;mix-blend-mode:screen;mask-image:linear-gradient(to right, transparent, black 15%);-webkit-mask-image:linear-gradient(to right, transparent, black 15%)}
+
+/* left gradient — type over runner */
+.hero-fade{position:absolute;top:0;left:0;width:58%;height:100%;background:linear-gradient(to right,rgba(7,7,7,1) 0%,rgba(7,7,7,.85) 52%,rgba(7,7,7,.32) 80%,transparent 100%);pointer-events:none;z-index:6}
+
+/* TYPE */
+.hero-type{position:absolute;left:0;right:0;bottom:175px;padding:0 52px;z-index:10}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(198,241,53,.07);border:1px solid rgba(198,241,53,.2);padding:7px 16px;font-size:.63rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--L);margin-bottom:16px;animation:su .7s ease both}
+.edot{width:5px;height:5px;background:var(--L);border-radius:50%;animation:ed 1.5s ease-in-out infinite}
+@keyframes ed{0%,100%{opacity:1}50%{opacity:.1}}
+.h1{font-family:var(--fd);line-height:.86;text-transform:uppercase}
+.hs-wrap{position:relative;display:block;font-size:clamp(52px,13.8vw,214px);height:0.86em;margin-left:-3px;animation:su .75s .05s ease both;will-change:transform;letter-spacing:0.04em;}
+.hs-layer{position:absolute;left:0;top:-0.1em;color:var(--K);width:100%;line-height:0.86;}
+.hs-l1{-webkit-text-stroke:10px rgba(240,240,235,.9);z-index:1;opacity:0.9;}
+.hs-l2{-webkit-text-stroke:8px var(--K);z-index:2;}
+.hs-l3{-webkit-text-stroke:6px rgba(240,240,235,.9);z-index:3;opacity:0.9;}
+.hs-l4{-webkit-text-stroke:4px var(--K);z-index:4;}
+.hs-l5{-webkit-text-stroke:2px rgba(240,240,235,.9);z-index:5;color:transparent;opacity:0.9;}
+.hr{display:block;font-size:clamp(64px,16vw,245px);color:var(--W);margin-left:-3px;animation:su .8s .12s ease both;will-change:transform;position:relative;z-index:2;}
+.ht{display:block;font-size:clamp(64px,17.2vw,262px);color:var(--L);margin-left:-5px;line-height:.82;animation:su .85s .2s ease both;will-change:transform;position:relative;z-index:2;}
+@keyframes su{from{opacity:0;transform:translateY(56px) skewY(1.5deg)}to{opacity:1;transform:translateY(0) skewY(0)}}
+
+/* ── STRIP: 175px, inside 100vh ── */
+.strip{position:absolute;bottom:0;left:0;right:0;height:175px;display:grid;grid-template-columns:1fr 1fr 375px;border-top:none;z-index:10;background:transparent;}
+
+.s1{padding:22px 40px;display:flex;flex-direction:column;justify-content:center;border-right:none;animation:su .9s .28s ease both;visibility:hidden;}
+.hsub{font-size:.84rem;font-weight:300;color:rgba(240,240,235,.4);line-height:1.6;max-width:360px;margin-bottom:17px}
+.hsub strong{color:var(--W);font-weight:500}
+.hbtns{display:flex;align-items:center;gap:14px}
+.blime{background:var(--L);color:var(--K);font-size:.67rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;padding:13px 28px;border:none;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .18s,background .18s;position:relative;overflow:hidden}
+.blime::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.2);transform:translateX(-100%) skewX(-22deg);transition:transform .35s}
+.blime:hover::before{transform:translateX(120%) skewX(-22deg)}
+.blime:hover{transform:translateY(-2px)}
+.bgh{font-size:.67rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--D);background:none;border:none;cursor:none;text-decoration:none;border-bottom:1px solid #222;padding-bottom:2px;transition:color .2s,border-color .2s}
+.bgh:hover{color:var(--W);border-color:#555}
+
+.s2{padding:22px 34px;display:flex;align-items:center;justify-content:center;gap:30px;border-right:none;animation:su 1s .34s ease both;visibility:hidden;}
+.sv{font-family:var(--fd);font-size:2.3rem;line-height:1;color:var(--W)}
+.sv em{color:var(--L);font-style:normal}
+.sl{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--D);margin-top:4px}
+
+/* COMPACT CARD */
+.s3{padding:16px 20px 14px;background:#0c0c0c;position:relative;overflow:hidden;animation:su .9s .22s ease both}
+.s3::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--L) 60%,transparent)}
+.ch2{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.cbadge{background:var(--L);color:var(--K);font-size:.55rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px}
+.clive{display:flex;align-items:center;gap:5px;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--D)}
+.ldot{width:5px;height:5px;background:#3dff88;border-radius:50%;box-shadow:0 0 8px #3dff88;animation:ed 1.6s ease-in-out infinite}
+.cbody{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center}
+.rw2{position:relative;width:80px;height:80px}
+.rsvg{width:80px;height:80px;transform:rotate(-90deg)}
+.rt{fill:none;stroke:#1d1d1d;stroke-width:7}
+.rf{fill:none;stroke:var(--L);stroke-width:7;stroke-linecap:butt;stroke-dasharray:270;stroke-dashoffset:270;animation:rd 2s .6s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes rd{to{stroke-dashoffset:243}}
+.ri{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.rp{font-family:var(--fd);font-size:1.55rem;line-height:1}
+.rl{font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:var(--D);margin-top:1px}
+.cr{display:flex;flex-direction:column;gap:7px}
+.ccells{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1e1e1e;border:1px solid #1e1e1e}
+.cc{background:#0c0c0c;padding:7px 4px;text-align:center}
+.ccv{font-family:var(--fd);font-size:1.05rem;line-height:1;color:var(--W);margin-bottom:2px}
+.ccl{font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:var(--D)}
+.csess{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;background:#090909;border:1px solid #161616}
+.cst{font-size:.64rem;font-weight:500;margin-bottom:2px}
+.css2{font-size:.56rem;color:var(--D);font-weight:300}
+.csbtn{background:var(--L);color:var(--K);font-size:.52rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:none;padding:8px 12px;cursor:none;flex-shrink:0;transition:background .18s}
+.csbtn:hover{background:#d5ff3e}
+
+/* ── TICKER ── */
+.ticker{background:var(--L);padding:11px 0;overflow:hidden;white-space:nowrap}
+.tkt{display:inline-flex;animation:troll 20s linear infinite}
+.ti{font-family:var(--fd);font-size:.88rem;letter-spacing:.12em;color:#050505;text-transform:uppercase;padding:0 26px}
+.tsep{color:rgba(5,5,5,.28);font-size:.85rem;align-self:center}
+@keyframes troll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── MARQUEE — white ghost text ── */
+.divmq{background:#0a0a0a;border-top:1px solid #161616;border-bottom:1px solid #161616;padding:16px 0;overflow:hidden;white-space:nowrap}
+.dmt{display:inline-flex;align-items:center;animation:troll 26s linear infinite reverse}
+.dmi{font-family:var(--fd);font-size:2.2rem;letter-spacing:.05em;text-transform:uppercase;padding:0 32px;color:rgba(240,240,235,.12);transition:color .3s}
+.dmi:hover{color:var(--L)}
+.dms{color:rgba(198,241,53,.15);font-size:1rem;align-self:center}
+
+/* ── SECTIONS ── */
+.section{padding:104px 52px}
+.stag{display:flex;align-items:center;gap:13px;font-size:.61rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--L);margin-bottom:46px}
+.stag::before{content:'';width:18px;height:1.5px;background:var(--L)}
+
+.why{background:var(--G);position:relative;overflow:hidden}
+.why::after{content:'';position:absolute;right:-160px;top:50%;transform:translateY(-50%);width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(198,241,53,.04) 0%,transparent 70%);pointer-events:none}
+.wgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:84px;align-items:start}
+.wh{font-family:var(--fd);font-size:clamp(40px,4.8vw,68px);line-height:.92;text-transform:uppercase;margin-bottom:20px}
+.wh .g{color:var(--L)}
+.wb{font-size:.88rem;font-weight:300;color:rgba(240,240,235,.37);line-height:1.8;max-width:360px}
+.pillars{display:flex;flex-direction:column}
+.pillar{padding:25px 0;border-bottom:1px solid var(--M);display:grid;grid-template-columns:25px 1fr;gap:14px;opacity:0;transform:translateX(20px);transition:opacity .5s,transform .5s}
+.pillar:first-child{border-top:1px solid var(--M)}
+.pillar.vis{opacity:1;transform:translateX(0)}
+.pn{font-family:var(--fd);font-size:.9rem;color:var(--L);padding-top:2px}
+.pt{font-size:.84rem;font-weight:600;margin-bottom:7px}
+.pd{font-size:.74rem;font-weight:300;color:rgba(240,240,235,.34);line-height:1.75}
+
+.plan{background:var(--K)}
+.phr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;gap:36px;flex-wrap:wrap}
+.ph{font-family:var(--fd);font-size:clamp(40px,4.8vw,72px);line-height:.9;text-transform:uppercase}
+.ph .g{color:var(--L)}
+.pi{max-width:280px;font-size:.81rem;font-weight:300;color:rgba(240,240,235,.34);line-height:1.8}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.week{background:var(--G);padding:30px 22px 26px;position:relative;overflow:hidden;cursor:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s,background .25s}
+.week.vis{opacity:1;transform:translateY(0)}
+.week:hover{background:#191919}
+.wln{position:absolute;top:0;left:0;right:0;height:2px;background:var(--M);transition:background .25s}
+.week:hover .wln{background:var(--L)}
+.wl{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--D);margin-bottom:27px}
+.wg{font-family:var(--fd);font-size:3.5rem;line-height:1;color:rgba(255,255,255,.03);margin-bottom:-10px;transition:color .25s}
+.week:hover .wg{color:rgba(198,241,53,.048)}
+.wt{font-family:var(--fd);font-size:1.75rem;line-height:1.05;text-transform:uppercase;margin-bottom:10px}
+.wd{font-size:.71rem;font-weight:300;color:rgba(240,240,235,.31);line-height:1.75;margin-bottom:18px}
+.wm{font-size:.59rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--L)}
+
+.testimonials{background:var(--G)}
+.ttop{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:24px;flex-wrap:wrap}
+.th{font-family:var(--fd);font-size:clamp(36px,4.6vw,60px);line-height:.9;text-transform:uppercase}
+.th .g{color:var(--L)}
+.tstats{display:flex;gap:40px;align-items:center}
+.tstat-item{display:flex;flex-direction:column;align-items:center}
+.tsv{font-family:var(--fd);font-size:3.8rem;line-height:.9;color:var(--W);position:relative;}
+.tsv span{color:var(--L)}
+.tsl{font-size:.65rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:#6b6b6b;margin-top:6px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.testi{background:var(--K);padding:30px 22px;opacity:0;transform:translateY(13px);transition:opacity .5s,transform .5s,background .2s}
+.testi.vis{opacity:1;transform:translateY(0)}
+.testi:hover{background:#0b0b0b}
+.stars{display:flex;gap:3px;margin-bottom:14px}
+.star{width:8px;height:8px;background:var(--L);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tq{font-size:.9rem;font-weight:300;font-style:italic;color:rgba(240,240,235,.7);line-height:1.7;margin-bottom:18px}
+.ta strong{display:block;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.ta span{font-size:.64rem;color:var(--D)}
+
+.faq{background:var(--K)}
+.fg{display:grid;grid-template-columns:1fr 1.5fr;gap:84px;align-items:start}
+.fsticky{position:sticky;top:114px}
+.fh{font-family:var(--fd);font-size:clamp(30px,3.8vw,52px);text-transform:uppercase;line-height:.92;margin-bottom:18px}
+.fh .g{color:var(--L)}
+.fsub{font-size:.78rem;font-weight:300;color:rgba(240,240,235,.55);line-height:1.8}
+.flist{display:flex;flex-direction:column}
+.fi{border-bottom:1px solid var(--M)}
+.fi:first-child{border-top:1px solid var(--M)}
+.fq{width:100%;background:none;border:none;cursor:none;padding:21px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;font-size:.84rem;font-weight:500;color:var(--W);transition:color .2s}
+.fq:hover{color:var(--L)}
+.fic{flex-shrink:0;width:18px;height:18px;border:1px solid var(--M);border-radius:50%;position:relative;transition:background .2s,border-color .2s,transform .3s}
+.fic::before,.fic::after{content:'';position:absolute;background:var(--W);transition:background .2s}
+.fic::before{width:7px;height:1.5px;top:8px;left:5.5px}
+.fic::after{width:1.5px;height:7px;top:5.5px;left:8px}
+.fi.open .fic{background:var(--L);border-color:var(--L);transform:rotate(45deg)}
+.fi.open .fic::before,.fi.open .fic::after{background:var(--K)}
+.fa{max-height:0;overflow:hidden;font-size:.78rem;font-weight:300;color:rgba(240,240,235,.37);line-height:1.8;transition:max-height .4s ease,padding .3s}
+.fi.open .fa{max-height:200px;padding-bottom:21px}
+
+.cta{background:#c9ed66;padding:110px 52px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'RUN';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--fd);font-size:clamp(160px,26vw,440px);line-height:1;color:rgba(7,7,7,.08);pointer-events:none;user-select:none;white-space:nowrap;letter-spacing:.06em}
+.ctag{display:inline-block;background:rgba(7,7,7,.1);padding:6px 14px;font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--K);margin-bottom:20px;position:relative}
+.cth{font-family:var(--fd);font-size:clamp(48px,7.8vw,118px);line-height:.87;text-transform:uppercase;color:var(--K);margin-bottom:18px;position:relative}
+.cs{font-size:.92rem;font-weight:300;color:rgba(7,7,7,.85);margin-bottom:38px;line-height:1.7;position:relative}
+.bdk{background:var(--K);color:var(--L);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:16px 46px;border:none;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;position:relative;transition:transform .2s,background .2s}
+.bdk:hover{background:#0e0e0e;transform:translateY(-3px)}
+.cnote{margin-top:16px;font-size:.64rem;color:rgba(7,7,7,.70);position:relative}
+
+footer{background:#040404;border-top:1px solid var(--M);padding:64px 52px 42px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.footer-left{display:flex;flex-direction:column;gap:8px}
+.flog{font-family:var(--fd);font-size:1.8rem;letter-spacing:.1em}
+.flog span{color:var(--L)}
+.fdesc{font-size:.85rem;color:rgba(240,240,235,.5);max-width:280px;line-height:1.6}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:.75rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--D);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--W)}
+.fco{grid-column:1 / -1;font-size:.7rem;color:rgba(240,240,235,.3);margin-top:10px;padding-top:32px;border-top:1px solid #1a1a1a}
+
+@media(max-width:960px){
+  nav,nav.solid{padding:13px 18px}.nlinks{display:none}
+  .hero-type{padding:0 18px;bottom:180px}
+  .strip{grid-template-columns:1fr;height:auto;position:relative}
+  .s3{display:none}.section{padding:68px 18px}
+  .wgrid,.fg{grid-template-columns:1fr;gap:38px}
+  .weeks{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr}
+  .cta{padding:76px 18px}.fsticky{position:static}
+  .runner-wrap{width:85%;right:-5%}
+  #pc{display:none!important}
+}
+@media(max-width:768px){
+  footer{grid-template-columns:1fr;gap:24px;text-align:center;padding:42px 24px 28px}
+  .footer-left{align-items:center}
+  .footer-links{justify-content:center;gap:16px}
+  .runner-wrap{width:130%;height:85%;bottom:0;right:-5%;z-index:1}
+  .runner-wrap img{object-fit:contain;object-position:bottom right;mask-image:none;-webkit-mask-image:none;opacity:0.85}
+  .hero-fade{display:none}
+  .hero-type{bottom:320px}
+}
+@media(max-width:540px){.weeks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+<canvas id="pc"></canvas>
+
+<nav id="nav">
+  <div class="nlogo">RUN<span>.</span>CLUB</div>
+  <div class="nlinks"><a href="#plan">The Plan</a><a href="#stories">Stories</a><a href="#faq">FAQ</a></div>
+  <button class="ncta" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Start Free</button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="rings">
+    <div class="rc rc1" id="rc1"></div>
+    <div class="rc rc2" id="rc2"></div>
+    <div class="rc rc3"></div>
+  </div>
+
+  <!-- RUNNER SVG — athletic figure, mid-sprint, facing right -->
+  <div class="runner-wrap" id="rw">
+    <img src="ChatGPT Image Mar 18, 2026, 11_21_11 PM.png" alt="Runner">
+  </div>
+
+  <div class="hero-fade"></div>
+
+  <!-- TYPE -->
+  <div class="hero-type" id="htype">
+    <h1 class="h1">
+      <span class="hs-wrap" id="hs">
+        <span class="hs-layer hs-l1">Start</span>
+        <span class="hs-layer hs-l2">Start</span>
+        <span class="hs-layer hs-l3">Start</span>
+        <span class="hs-layer hs-l4">Start</span>
+        <span class="hs-layer hs-l5">Start</span>
+      </span>
+      <span class="hr" id="hr">Running</span>
+      <span class="ht" id="ht">Today.</span>
+    </h1>
+  </div>
+
+  <!-- COMPACT STRIP inside 100vh -->
+  <div class="strip" id="hstrip">
+    <div class="s1">
+      <p class="hsub">A <strong>structured 30-day plan</strong> built for people who've never run a day in their life. Short sessions. Zero pressure. The habit that finally sticks.</p>
+      <div class="hbtns">
+        <a href="#join" class="blime">Join for Free &rarr;</a>
+        <a href="#plan" class="bgh">See the plan</a>
+      </div>
+    </div>
+    <div class="s2">
+      <div><div class="sv">2.4<em>k</em></div><div class="sl">Members</div></div>
+      <div><div class="sv">4.<em>9</em></div><div class="sl">Rating</div></div>
+      <div><div class="sv">30</div><div class="sl">Days</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="tkt">
+  <span class="ti">No gear needed</span><span class="tsep">&middot;</span>
+  <span class="ti">5 days a week</span><span class="tsep">&middot;</span>
+  <span class="ti">20&ndash;35 min sessions</span><span class="tsep">&middot;</span>
+  <span class="ti">Built for beginners</span><span class="tsep">&middot;</span>
+  <span class="ti">Free forever</span><span class="tsep">&middot;</span>
+  <span class="ti">Start any day</span><span class="tsep">&middot;</span>
+  <span class="ti">No gear needed</span><span class="tsep">&middot;</span>
+  <span class="ti">5 days a week</span><span class="tsep">&middot;</span>
+  <span class="ti">20&ndash;35 min sessions</span><span class="tsep">&middot;</span>
+  <span class="ti">Built for beginners</span><span class="tsep">&middot;</span>
+  <span class="ti">Free forever</span><span class="tsep">&middot;</span>
+  <span class="ti">Start any day</span><span class="tsep">&middot;</span>
+  <span class="ti">No gear needed</span><span class="tsep">&middot;</span>
+  <span class="ti">5 days a week</span><span class="tsep">&middot;</span>
+  <span class="ti">20&ndash;35 min sessions</span><span class="tsep">&middot;</span>
+  <span class="ti">Built for beginners</span><span class="tsep">&middot;</span>
+  <span class="ti">Free forever</span><span class="tsep">&middot;</span>
+  <span class="ti">Start any day</span><span class="tsep">&middot;</span>
+  <span class="ti">No gear needed</span><span class="tsep">&middot;</span>
+  <span class="ti">5 days a week</span><span class="tsep">&middot;</span>
+  <span class="ti">20&ndash;35 min sessions</span><span class="tsep">&middot;</span>
+  <span class="ti">Built for beginners</span><span class="tsep">&middot;</span>
+  <span class="ti">Free forever</span><span class="tsep">&middot;</span>
+  <span class="ti">Start any day</span><span class="tsep">&middot;</span>
+</div></div>
+
+<!-- WHY -->
+<section class="why section"><div class="stag">Why it works</div>
+  <div class="wgrid">
+    <div>
+      <h2 class="wh">Most plans fail<br>because they're<br>not built for <span class="g">you.</span></h2>
+      <p class="wb">Every running app assumes you're already a runner. Run Club was designed from scratch for people starting at zero &mdash; no jargon, no judgment, no impossible expectations.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="pn">01</div><div><div class="pt">Short enough to actually do</div><div class="pd">Every session under 35 minutes. Built around your real life, not the idealised version of it.</div></div></div>
+      <div class="pillar"><div class="pn">02</div><div><div class="pt">Progress is invisible until it isn't</div><div class="pd">Walk-run intervals mean you finish Week 1 feeling capable. By Week 4, 30 minutes feels effortless.</div></div></div>
+      <div class="pillar"><div class="pn">03</div><div><div class="pt">Community without the noise</div><div class="pd">A private group at your exact level. No pace-shamers &mdash; just the same Day 1.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="divmq"><div class="dmt">
+  <span class="dmi">Run Club</span><span class="dms">&middot;</span>
+  <span class="dmi">30 Days</span><span class="dms">&middot;</span>
+  <span class="dmi">Just Move</span><span class="dms">&middot;</span>
+  <span class="dmi">Find Rhythm</span><span class="dms">&middot;</span>
+  <span class="dmi">Build Base</span><span class="dms">&middot;</span>
+  <span class="dmi">Own It</span><span class="dms">&middot;</span>
+  <span class="dmi">Run Club</span><span class="dms">&middot;</span>
+  <span class="dmi">30 Days</span><span class="dms">&middot;</span>
+  <span class="dmi">Just Move</span><span class="dms">&middot;</span>
+  <span class="dmi">Find Rhythm</span><span class="dms">&middot;</span>
+  <span class="dmi">Build Base</span><span class="dms">&middot;</span>
+  <span class="dmi">Own It</span><span class="dms">&middot;</span>
+  <span class="dmi">Run Club</span><span class="dms">&middot;</span>
+  <span class="dmi">30 Days</span><span class="dms">&middot;</span>
+  <span class="dmi">Just Move</span><span class="dms">&middot;</span>
+  <span class="dmi">Find Rhythm</span><span class="dms">&middot;</span>
+  <span class="dmi">Build Base</span><span class="dms">&middot;</span>
+  <span class="dmi">Own It</span><span class="dms">&middot;</span>
+  <span class="dmi">Run Club</span><span class="dms">&middot;</span>
+  <span class="dmi">30 Days</span><span class="dms">&middot;</span>
+  <span class="dmi">Just Move</span><span class="dms">&middot;</span>
+  <span class="dmi">Find Rhythm</span><span class="dms">&middot;</span>
+  <span class="dmi">Build Base</span><span class="dms">&middot;</span>
+  <span class="dmi">Own It</span><span class="dms">&middot;</span>
+</div></div>
+
+<!-- PLAN -->
+<section class="plan section" id="plan"><div class="stag">The 30-day plan</div>
+  <div class="phr">
+    <h2 class="ph">Four weeks.<br>One <span class="g">direction.</span></h2>
+    <p class="pi">Each week has a single focus. No confusion. You always know what you're working toward.</p>
+  </div>
+  <div class="weeks">
+    <div class="week"><div class="wln"></div><div class="wl">WEEK 01 &middot; DAYS 1&ndash;7</div><div class="wg">W1</div><div class="wt">Just Move</div><div class="wd">Walk&ndash;run intervals. 1 min run, 2 min walk. You'll finish every session feeling like you had more.</div><div class="wm">20 min &middot; Easy effort</div></div>
+    <div class="week"><div class="wln"></div><div class="wl">WEEK 02 &middot; DAYS 8&ndash;14</div><div class="wg">W2</div><div class="wt">Find Rhythm</div><div class="wd">Running intervals grow. You discover a pace slower &mdash; and more sustainable &mdash; than you imagined.</div><div class="wm">25 min &middot; Conversational</div></div>
+    <div class="week"><div class="wln"></div><div class="wl">WEEK 03 &middot; DAYS 15&ndash;21</div><div class="wg">W3</div><div class="wt">Build Base</div><div class="wd">Continuous running up to 20 minutes. Lungs caught up with legs. It starts feeling natural.</div><div class="wm">30 min &middot; Steady</div></div>
+    <div class="week"><div class="wln"></div><div class="wl">WEEK 04 &middot; DAYS 22&ndash;30</div><div class="wg">W4</div><div class="wt">Own It</div><div class="wd">30 continuous minutes. A 5K on Day 30. Not a race &mdash; just proof to yourself that you did this.</div><div class="wm">35 min &middot; Your pace</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section" id="stories"><div class="stag">What members say</div>
+  <div class="ttop">
+    <h2 class="th">Real people.<br><span class="g">Real first miles.</span></h2>
+    <div class="tstats">
+      <div class="tstat-item"><div class="tsv">2.4<span>K</span></div><div class="tsl">Members</div></div>
+      <div class="tstat-item"><div class="tsv">4.<span>9</span></div><div class="tsl">Rating</div></div>
+    </div>
+  </div>
+  <div class="tgrid">
+    <div class="testi"><div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="tq">"I tried three other apps and quit within a week. I don't know how this one was different &mdash; but I actually looked forward to it every morning."</p><div class="ta"><strong>Meera S.</strong><span>Completed Day 30 &mdash; Jan 2025</span></div></div>
+    <div class="testi"><div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="tq">"I was convinced I'm just not a runner. Now I run three times a week without thinking about it. Turns out I just needed the right start."</p><div class="ta"><strong>James K.</strong><span>Completed Day 30 &mdash; Oct 2024</span></div></div>
+    <div class="testi"><div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="tq">"Week 1 felt embarrassing. By Week 4, I ran 5K for the first time in my life. The slow build was the whole point."</p><div class="ta"><strong>Priya N.</strong><span>Completed Day 30 &mdash; Feb 2025</span></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section" id="faq"><div class="stag">Questions</div>
+  <div class="fg">
+    <div class="fsticky">
+      <h2 class="fh">Honest answers<br>to <span class="g">real doubts.</span></h2>
+      <p class="fsub">We've heard every reason not to start. Here are the honest answers.</p>
+    </div>
+    <div class="flist">
+      <div class="fi"><button class="fq" onclick="doFaq(this)">I'm very unfit. Is this actually for me?<span class="fic"></span></button><div class="fa">Yes &mdash; literally. Week 1 is more walking than running. Built from absolute zero. If you can walk 20 minutes, you can start today.</div></div>
+      <div class="fi"><button class="fq" onclick="doFaq(this)">Do I need special gear?<span class="fic"></span></button><div class="fa">Just shoes you can walk in. Upgrade to proper running shoes around Week 2 if you want &mdash; not required to start. Go first. Gear later.</div></div>
+      <div class="fi"><button class="fq" onclick="doFaq(this)">What if I miss a day or two?<span class="fic"></span></button><div class="fa">Pick up where you left off. No restarting, no penalties. Missing a day is not failure &mdash; only giving up is.</div></div>
+      <div class="fi"><button class="fq" onclick="doFaq(this)">Is this genuinely free?<span class="fic"></span></button><div class="fa">The full 30-day plan is completely free. No credit card, no trial. Optional coaching available, but the core is always free.</div></div>
+      <div class="fi"><button class="fq" onclick="doFaq(this)">What happens after Day 30?<span class="fic"></span></button><div class="fa">You'll have the habit. We offer an 8-week follow-up toward a 5K race, but most members just keep going on their own &mdash; which is the goal.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="join">
+  <div class="ctag">Free &middot; No card required</div>
+  <h2 class="cth">Day 1 is<br>always now.</h2>
+  <p class="cs">2,400 beginners started exactly where you are.<br>They just decided to go.</p>
+  <a href="#" class="bdk">Start the 30-Day Plan &rarr;</a>
+  <p class="cnote">Free forever. No spam. Cancel anytime.</p>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <div class="flog">RUN<span>.</span>CLUB</div>
+    <div class="fdesc">Built for people who've never run a day in their life. Short sessions. Zero pressure. Start today.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#plan">The Plan</a>
+    <a href="#stories">Stories</a>
+    <a href="#faq">FAQ</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="fco">&copy; 2025 Run Club. All rights reserved.</div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function t(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(t)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px'});
+});
+
+/* PARTICLES */
+const cv=document.getElementById('pc'),ctx=cv.getContext('2d');
+let W,H,pts=[],frame=0;
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+resize();window.addEventListener('resize',()=>{resize();init()});
+class P{
+  constructor(){this.init(true)}
+  init(s){
+    const t=Math.random();
+    const bx = W<768 ? W*(0.40-t*0.15) : W*(0.62-t*0.10);
+    const by = W<768 ? H*(0.30+t*0.50) : H*(0.08+t*0.87);
+    this.x=bx+(Math.random()*2-1)*(W*0.06);
+    this.y=by+(Math.random()*2-1)*(H*0.04);
+    this.life=s?Math.random():1;this.seed=Math.random();
+    
+    const isTop = t < 0.6; 
+    if (isTop) { 
+        this.size=1.5+Math.random()*2;this.vx=-2-Math.random()*5;this.vy=(Math.random()-0.5)*3;this.decay=0.015;
+    } else { 
+        this.size=1+Math.random()*1.5;this.vx=-1-Math.random()*3;this.vy=(Math.random()-0.5)*1.5;this.decay=0.02;
+    }
+  }
+  update(){
+    this.life-=this.decay;this.x+=this.vx;this.y+=this.vy;
+    if(this.life<=0||this.x<0)this.init(false);
+  }
+  draw(){
+    ctx.save();let a=this.life;
+    ctx.globalAlpha=a;ctx.shadowBlur=12;
+    if (this.seed < 0.6) {
+      ctx.shadowColor='#b3ff00';ctx.fillStyle='#b3ff00';
+    } else if (this.seed < 0.85) {
+      ctx.shadowColor='#ffcc00';ctx.fillStyle='#ffcc00';
+    } else {
+      ctx.shadowColor='#ff6600';ctx.fillStyle='#ff6600';
+    }
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+}
+function init(){pts=[];for(let i=0;i<550;i++)pts.push(new P());}
+init();
+(function loop(){frame++;ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.update();p.draw()});requestAnimationFrame(loop)})();
+
+/* PARALLAX */
+const hs=document.getElementById('hs'),hr=document.getElementById('hr'),ht=document.getElementById('ht');
+const rc1=document.getElementById('rc1'),rc2=document.getElementById('rc2');
+const htype=document.getElementById('htype'),rw=document.getElementById('rw'),hstrip=document.getElementById('hstrip');
+let tk=false;
+window.addEventListener('scroll',()=>{
+  if(!tk){requestAnimationFrame(()=>{
+    const sy=scrollY,vh=window.innerHeight;
+    document.getElementById('nav').classList.toggle('solid',sy>50);
+    if(sy<vh){
+      hs.style.transform=`translateY(${sy*.58}px)`;
+      hr.style.transform=`translateY(${sy*.35}px)`;
+      ht.style.transform=`translateY(${sy*.15}px)`;
+      rw.style.transform=`translateY(${sy*.1}px)`;
+      rc1.style.transform=`translate(-50%,-50%) translateY(${sy*.44}px)`;
+      rc2.style.transform=`translate(-50%,-50%) translateY(${sy*.28}px)`;
+      htype.style.opacity=Math.max(0,1-sy/(vh*.58));
+      hstrip.style.opacity=Math.max(0,1-sy/(vh*.75));
+    }
+    tk=false;
+  });tk=true}
+});
+
+/* FAQ */
+function doFaq(btn){const it=btn.closest('.fi'),op=it.classList.contains('open');document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));if(!op)it.classList.add('open')}
+
+/* REVEALS */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),+(e.target.dataset.d||0));io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.pillar').forEach((el,i)=>{el.dataset.d=i*110;io.observe(el)});
+document.querySelectorAll('.week').forEach((el,i)=>{el.dataset.d=i*85;io.observe(el)});
+document.querySelectorAll('.testi').forEach((el,i)=>{el.dataset.d=i*110;io.observe(el)});
+
+
+</script>
+</body>
+</html>
+
