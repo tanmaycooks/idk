@@ -510,7 +510,7 @@ class P{
 }
 function init(){pts=[];for(let i=0;i<550;i++)pts.push(new P());}
 init();
-(function loop(){frame++;ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.update();p.draw()});requestAnimationFrame(loop)})();
+(function loop(){if(W>=960){frame++;ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.update();p.draw()})}else{ctx.clearRect(0,0,W,H)}requestAnimationFrame(loop)})();
 
 /* PARALLAX */
 const hs=document.getElementById('hs'),hr=document.getElementById('hr'),ht=document.getElementById('ht');
